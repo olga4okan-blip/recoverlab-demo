@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recover Lab — витрина оборудования для восстановления (демо)</title>
+<style>
+  :root{
+    --bg:#f6f8f7; --card:#ffffff; --ink:#10201b; --muted:#5c6f69;
+    --accent:#0e7a5f; --accent-2:#0a5c47; --accent-soft:#e2f1ec;
+    --warn:#b25e09; --warn-soft:#fdf1e3; --radius:16px;
+    --shadow:0 2px 6px rgba(16,32,27,.06),0 12px 32px rgba(16,32,27,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* ===== ШАПКА ===== */
+  header{position:sticky;top:0;z-index:50;background:rgba(246,248,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e3eae7}
+  .header-in{display:flex;align-items:center;gap:16px;height:64px}
+  .logo{font-weight:800;font-size:19px;letter-spacing:.2px;text-decoration:none;color:var(--ink)}
+  .logo span{color:var(--accent)}
+  nav{display:flex;gap:20px;margin-left:24px;flex:1}
+  nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+  nav a:hover{color:var(--accent)}
+  .lang{display:flex;border:1px solid #d5e0dc;border-radius:999px;overflow:hidden}
+  .lang button{border:0;background:transparent;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted)}
+  .lang button.on{background:var(--accent);color:#fff}
+  .btn-tg{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:700;font-size:14px;text-decoration:none;padding:10px 18px;border-radius:999px;transition:.2s}
+  .btn-tg:hover{background:var(--accent-2)}
+
+  /* ===== ГЕРОЙ ===== */
+  .hero{padding:64px 0 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  .badge-demo{display:inline-block;background:var(--warn-soft);color:var(--warn);font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+  .hero h1{font-size:42px;line-height:1.15;letter-spacing:-.5px;margin-bottom:16px}
+  .hero p.lead{font-size:17px;color:var(--muted);max-width:520px;margin-bottom:28px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--accent);color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;padding:10px 20px;border-radius:999px}
+  .hero-card{background:linear-gradient(135deg,#0e7a5f,#12a37f);border-radius:24px;padding:28px;color:#fff;box-shadow:var(--shadow)}
+  .hero-card h3{font-size:16px;margin-bottom:12px;opacity:.9}
+  .hero-card .big{font-size:34px;font-weight:800;margin-bottom:6px}
+  .hero-card small{opacity:.85}
+  .hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .hero-tags span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600}
+
+  /* ===== ПРЕИМУЩЕСТВА ===== */
+  .perks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:8px 0 40px}
+  .perk{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .perk .ic{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:10px}
+  .perk b{display:block;font-size:14px;margin-bottom:4px}
+  .perk span{font-size:12.5px;color:var(--muted)}
+
+  /* ===== КАТАЛОГ ===== */
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:24px 0 18px;flex-wrap:wrap}
+  .section-head h2{font-size:28px;letter-spacing:-.4px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1.5px solid #d5e0dc;background:#fff;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;transition:.15s}
+  .chip.on,.chip:hover{border-color:var(--accent);color:var(--accent)}
+  .chip.on{background:var(--accent-soft)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:40px}
+  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.2s}
+  .card:hover{transform:translateY(-3px)}
+  .ph{height:150px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
+  .ph .st{position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
+  .st.in{background:#dff3ea;color:#0b6b4f}
+  .st.order{background:var(--warn-soft);color:var(--warn)}
+  .card .body{padding:14px 14px 16px;display:flex;flex-direction:column;flex:1}
+  .card .cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--accent);margin-bottom:4px}
+  .card h4{font-size:14.5px;line-height:1.35;margin-bottom:8px;flex:1}
+  .card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+  .price{font-weight:800;font-size:16px}
+  .card .btn-tg{padding:8px 13px;font-size:12.5px}
+
+  /* ===== КАК ЗАКАЗАТЬ ===== */
+  .steps{background:var(--accent-soft);border-radius:24px;padding:36px;margin-bottom:48px}
+  .steps h2{font-size:24px;margin-bottom:20px}
+  .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{background:#fff;border-radius:var(--radius);padding:18px}
+  .step .n{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:10px}
+  .step b{display:block;font-size:14px;margin-bottom:4px}
+  .step span{font-size:12.5px;color:var(--muted)}
+
+  /* ===== ДОСТАВКА / FAQ ===== */
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:56px}
+  .faq details{background:#fff;border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .faq summary{font-weight:700;font-size:14.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  .faq summary::after{content:"+";color:var(--accent);font-size:20px;font-weight:800}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{font-size:13.5px;color:var(--muted);margin-top:10px}
+
+  footer{background:#10201b;color:#cfe0da;padding:32px 0;font-size:13.5px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  footer .btn-tg{background:#fff;color:var(--accent)}
+
+  @media(max-width:960px){
+    .hero{grid-template-columns:1fr;padding:40px 0 32px}
+    .hero h1{font-size:32px}
+    .perks,.steps-grid{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .faq{grid-template-columns:1fr}
+    nav{display:none}
+  }
+  @media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#">RECOVER<span>LAB</span></a>
+    <nav>
+      <a href="#catalog" data-i18n="nav_catalog">Каталог</a>
+      <a href="#how" data-i18n="nav_how">Как заказать</a>
+      <a href="#delivery" data-i18n="nav_delivery">Доставка</a>
+    </nav>
+    <div class="lang">
+      <button id="btnRu" class="on">RU</button>
+      <button id="btnRo">RO</button>
+    </div>
+    <a class="btn-tg" id="tgHead" href="#" target="_blank">Telegram</a>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <div>
+    <span class="badge-demo" data-i18n="demo">Черновой демо-вариант — тексты, товары и цены подставлены для примера</span>
+    <h1 data-i18n="hero_title">Оборудование для восстановления и спортивного массажа</h1>
+    <p class="lead" data-i18n="hero_lead">EMS/TENS-стимуляторы, перкуссионные массажёры и аксессуары под заказ. Работаем по предзаказу: доставка 7–12 дней. Заявка в один клик — сразу в Telegram.</p>
+    <div class="hero-cta">
+      <a class="btn-tg" id="tgHero" href="#" target="_blank" data-i18n="hero_cta">Смотреть каталог</a>
+      <a class="btn-ghost" id="tgAsk" href="#" target="_blank" data-i18n="hero_cta2">Задать вопрос</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3 data-i18n="hc_h">Модель работы</h3>
+    <div class="big" data-i18n="hc_big">Предзаказ · 7–12 дней</div>
+    <small data-i18n="hc_small">Без онлайн-оплаты и регистрации: оформляете заявку в Telegram, мы подтверждаем наличие, срок и стоимость доставки.</small>
+    <div class="hero-tags">
+      <span data-i18n="tag1">Доставка по Молдове</span>
+      <span data-i18n="tag2">Гарантия на оборудование</span>
+      <span data-i18n="tag3">RU / RO</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap perks">
+  <div class="perk"><div class="ic">⚡</div><b data-i18n="p1b">Заявка в Telegram</b><span data-i18n="p1s">Кликабельные кнопки на каждом товаре — заказ уходит мгновенно</span></div>
+  <div class="perk"><div class="ic">📦</div><b data-i18n="p2b">Предзаказ 7–12 дней</b><span data-i18n="p2s">Честные сроки с учётом логистики, статус заказа всегда известен</span></div>
+  <div class="perk"><div class="ic">💳</div><b data-i18n="p3b">Без онлайн-оплаты</b><span data-i18n="p3s">Оплата при получении или по договорённости</span></div>
+  <div class="perk"><div class="ic">🩺</div><b data-i18n="p4b">Подбор под задачу</b><span data-i18n="p4s">Поможем выбрать стимулятор или массажёр под вашу цель</span></div>
+</div>
+
+<section class="wrap" id="catalog">
+  <div class="section-head">
+    <h2 data-i18n="cat_title">Каталог</h2>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="wrap steps" id="how">
+  <h2 data-i18n="how_title">Как сделать заказ</h2>
+  <div class="steps-grid">
+    <div class="step"><div class="n">1</div><b data-i18n="s1b">Выберите товар</b><span data-i18n="s1s">Нажмите «Заказать» на карточке — откроется Telegram с готовым сообщением</span></div>
+    <div class="step"><div class="n">2</div><b data-i18n="s2b">Подтверждаем</b><span data-i18n="s2s">В ответ сообщим наличие, точный срок и стоимость доставки</span></div>
+    <div class="step"><div class="n">3</div><b data-i18n="s3b">Доставка 7–12 дней</b><span data-i18n="s3s">Привезём под заказ и сообщим о прибытии</span></div>
+    <div class="step"><div class="n">4</div><b data-i18n="s4b">Получение</b><span data-i18n="s4s">Оплата при получении, гарантия на оборудование</span></div>
+  </div>
+</section>
+
+<section class="wrap faq" id="delivery">
+  <details open><summary data-i18n="f1q">Сколько ждать доставку?</summary><p data-i18n="f1a">Работаем по предзаказу: обычно 7–10 дней, до 12 дней с учётом логистики. Точный срок называем при подтверждении заказа.</p></details>
+  <details><summary data-i18n="f2q">Можно ли оплатить на сайте?</summary><p data-i18n="f2a">Нет, и это удобнее: регистрация и карта не нужны. Оплата при получении товара или по договорённости.</p></details>
+  <details><summary data-i18n="f3q">Как узнать статус заказа?</summary><p data-i18n="f3a">Все заявки фиксируются в таблице заказов со статусами — вы всегда видите, на каком этапе ваш заказ.</p></details>
+  <details><summary data-i18n="f4q">Есть ли гарантия?</summary><p data-i18n="f4a">Да, на всё оборудование действует гарантия. Условия уточняются при заказе.</p></details>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>RECOVER<span style="color:#5fd3ae">LAB</span></b><br><span data-i18n="foot">Оборудование для восстановления · демо-версия сайта</span></div>
+    <a class="btn-tg" id="tgFoot" href="#" target="_blank">Telegram</a>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   «АДМИНКА» ДЕМО: чтобы поменять товары, цены, наличие или
+   акции — правьте только этот список, код трогать не нужно.
+   В боевой версии это станет панелью редактирования на Тильде.
+   ========================================================= */
+const TG = "demo_recoverlab_bot"; // ← заменить на Telegram заказчика
+
+const PRODUCTS = [
+  {cat:"stim",  icon:"⚡", ru:"EMS-стимулятор мышц Pro X2",      ro:"Stimulator EMS Pro X2",      price:"1 490 L", stock:true },
+  {cat:"stim",  icon:"⚡", ru:"TENS-стимулятор для снятия боли",  ro:"Stimulator TENS pentru durere", price:"1 190 L", stock:true },
+  {cat:"stim",  icon:"⚡", ru:"EMS-пояс для пресса",              ro:"Centură EMS pentru abdomen", price:"890 L",  stock:false},
+  {cat:"stim",  icon:"⚡", ru:"Комбинированный стимулятор 4-канальный", ro:"Stimulator combinat 4 canale", price:"2 190 L", stock:true },
+  {cat:"stim",  icon:"⚡", ru:"Электроды для стимуляторов (набор)", ro:"Electrozi pentru stimulatoare (set)", price:"240 L", stock:true },
+  {cat:"mass",  icon:"💪", ru:"Перкуссионный массажёр Gun S",     ro:"Pistol de masaj percussion S", price:"1 690 L", stock:true },
+  {cat:"mass",  icon:"💪", ru:"Перкуссионный массажёр Gun Pro (6 насадок)", ro:"Pistol de masaj Pro (6 capete)", price:"2 490 L", stock:true },
+  {cat:"mass",  icon:"💪", ru:"Мини-массажёр для шеи и плеч",     ro:"Mini-masaj pentru gât și umeri", price:"790 L", stock:false},
+  {cat:"mass",  icon:"💪", ru:"Массажёр для стоп с подогревом",   ro:"Aparat de masaj pentru picioare cu încălzire", price:"1 290 L", stock:true },
+  {cat:"mass",  icon:"💪", ru:"Насадки для массажёра (набор 4 шт)", ro:"Capete pentru pistol de masaj (4 buc)", price:"320 L", stock:true },
+  {cat:"rec",   icon:"🩺", ru:"Прессотерапия (аппарат + манжеты)", ro:"Presoterapie (aparat + manșete)", price:"3 990 L", stock:false},
+  {cat:"rec",   icon:"🩺", ru:"Массажный роллер с вибрацией",     ro:"Roller de masaj cu vibrații", price:"690 L", stock:true },
+  {cat:"rec",   icon:"🩺", ru:"Грелка для шеи (USB)",             ro:"Încălzitor pentru gât (USB)", price:"390 L", stock:true },
+  {cat:"rec",   icon:"🩺", ru:"Массажный коврик акупунктурный",   ro:"Covoraș de masaj acupunctură", price:"450 L", stock:true },
+  {cat:"rec",   icon:"🩺", ru:"Лимфодренажные манжеты (пара)",    ro:"Manșete pentru limfodrenaj (pereche)", price:"1 190 L", stock:false},
+  {cat:"cons",  icon:"🧴", ru:"Проводящий гель для электродов",   ro:"Gel conductor pentru electrozi", price:"150 L", stock:true },
+  {cat:"cons",  icon:"🧴", ru:"Сменные подушечки для TENS",       ro:"Paduri de schimb pentru TENS", price:"210 L", stock:true },
+  {cat:"cons",  icon:"🧴", ru:"Спортивный кинезио-тейп",          ro:"Bandă kinesiologică sport", price:"120 L", stock:true },
+  {cat:"cons",  icon:"🧴", ru:"Набор для восстановления (гель + тейп + роллер)", ro:"Set recuperare (gel + bandă + roller)", price:"520 L", stock:true },
+  {cat:"sport", icon:"🎽", ru:"Эспандер ленточный (набор 3 шт)",  ro:"Extensor elastic (set 3 buc)", price:"340 L", stock:true },
+  {cat:"sport", icon:"🎽", ru:"Массажный мяч для триггерных точек", ro:"Minge de masaj pentru puncte trigger", price:"230 L", stock:true },
+  {cat:"sport", icon:"🎽", ru:"Валик для растяжки спины",         ro:"Roller pentru întinderea spatelui", price:"410 L", stock:true },
+  {cat:"sport", icon:"🎽", ru:"Фиксатор колена (спортивный)",     ro:"Fixator pentru genunchi (sport)", price:"480 L", stock:true },
+  {cat:"sport", icon:"🎽", ru:"Перчатки для воркаута",            ro:"Mănuși pentru workout", price:"290 L", stock:false},
+];
+
+const CATS = {
+  all:  {ru:"Все",            ro:"Toate"},
+  stim: {ru:"Стимуляторы",    ro:"Stimulatoare"},
+  mass: {ru:"Массажёры",      ro:"Aparate de masaj"},
+  rec:  {ru:"Восстановление", ro:"Recuperare"},
+  cons: {ru:"Расходники",     ro:"Consumabile"},
+  sport:{ru:"Спорт-аксессуары", ro:"Accesorii sport"},
+};
+
+const I18N = {
+  ru:{nav_catalog:"Каталог", nav_how:"Как заказать", nav_delivery:"Доставка",
+      demo:"Черновой демо-вариант — тексты, товары и цены подставлены для примера",
+      hero_title:"Оборудование для восстановления и спортивного массажа",
+      hero_lead:"EMS/TENS-стимуляторы, перкуссионные массажёры и аксессуары под заказ. Работаем по предзаказу: доставка 7–12 дней. Заявка в один клик — сразу в Telegram.",
+      hero_cta:"Смотреть каталог", hero_cta2:"Задать вопрос",
+      hc_h:"Модель работы", hc_big:"Предзаказ · 7–12 дней",
+      hc_small:"Без онлайн-оплаты и регистрации: оформляете заявку в Telegram, мы подтверждаем наличие, срок и стоимость доставки.",
+      tag1:"Доставка по Молдове", tag2:"Гарантия на оборудование", tag3:"RU / RO",
+      p1b:"Заявка в Telegram", p1s:"Кликабельные кнопки на каждом товаре — заказ уходит мгновенно",
+      p2b:"Предзаказ 7–12 дней", p2s:"Честные сроки с учётом логистики, статус заказа всегда известен",
+      p3b:"Без онлайн-оплаты", p3s:"Оплата при получении или по договорённости",
+      p4b:"Подбор под задачу", p4s:"Поможем выбрать стимулятор или массажёр под вашу цель",
+      cat_title:"Каталог", how_title:"Как сделать заказ",
+      s1b:"Выберите товар", s1s:"Нажмите «Заказать» на карточке — откроется Telegram с готовым сообщением",
+      s2b:"Подтверждаем", s2s:"В ответ сообщим наличие, точный срок и стоимость доставки",
+      s3b:"Доставка 7–12 дней", s3s:"Привезём под заказ и сообщим о прибытии",
+      s4b:"Получение", s4s:"Оплата при получении, гарантия на оборудование",
+      f1q:"Сколько ждать доставку?", f1a:"Работаем по предзаказу: обычно 7–10 дней, до 12 дней с учётом логистики. Точный срок называем при подтверждении заказа.",
+      f2q:"Можно ли оплатить на сайте?", f2a:"Нет, и это удобнее: регистрация и карта не нужны. Оплата при получении товара или по договорённости.",
+      f3q:"Как узнать статус заказа?", f3a:"Все заявки фиксируются в таблице заказов со статусами — вы всегда видите, на каком этапе ваш заказ.",
+      f4q:"Есть ли гарантия?", f4a:"Да, на всё оборудование действует гарантия. Условия уточняются при заказе.",
+      foot:"Оборудование для восстановления · демо-версия сайта",
+      in_stock:"В наличии", on_order:"Под заказ", order:"Заказать",
+      tg_msg:"Здравствуйте! Хочу заказать:"},
+  ro:{nav_catalog:"Catalog", nav_how:"Cum comanzi", nav_delivery:"Livrare",
+      demo:"Variantă demo — textele, produsele și prețurile sunt exemplare",
+      hero_title:"Echipamente pentru recuperare și masaj sportiv",
+      hero_lead:"Stimulatoare EMS/TENS, pistoale de masaj percussion și accesorii la comandă. Lucrăm pe precomandă: livrare 7–12 zile. Comanda într-un clic — direct în Telegram.",
+      hero_cta:"Vezi catalogul", hero_cta2:"Pune o întrebare",
+      hc_h:"Model de lucru", hc_big:"Precomandă · 7–12 zile",
+      hc_small:"Fără plată online și înregistrare: trimiteți cererea în Telegram, confirmăm disponibilitatea, termenul și costul livrării.",
+      tag1:"Livrare în Moldova", tag2:"Garanție pentru echipamente", tag3:"RU / RO",
+      p1b:"Cerere în Telegram", p1s:"Butoane pe fiecare produs — comanda ajunge instant",
+      p2b:"Precomandă 7–12 zile", p2s:"Termene corecte cu logistica, statusul comenzii e mereu cunoscut",
+      p3b:"Fără plată online", p3s:"Plată la primire sau de comun acord",
+      p4b:"Selecție pentru obiectiv", p4s:"Vă ajutăm să alegeți stimulatorul sau aparatul potrivit",
+      cat_title:"Catalog", how_title:"Cum faci o comandă",
+      s1b:"Alege produsul", s1s:"Apasă «Comandă» pe card — se deschide Telegram cu mesajul gata",
+      s2b:"Confirmăm", s2s:"Vă răspundem cu disponibilitatea, termenul exact și costul livrării",
+      s3b:"Livrare 7–12 zile", s3s:"Aducem la comandă și vă anunțăm la sosire",
+      s4b:"Primire", s4s:"Plată la primire, garanție pentru echipamente",
+      f1q:"Cât aștept livrarea?", f1a:"Lucrăm pe precomandă: de obicei 7–10 zile, până la 12 zile cu logistica. Termenul exact îl comunicăm la confirmare.",
+      f2q:"Pot plăti pe site?", f2a:"Nu, și e mai comod: fără înregistrare și card. Plata la primirea mărfii sau de comun acord.",
+      f3q:"Cum aflu statusul comenzii?", f3a:"Toate cererile se fixează într-un tabel de comenzi cu statusuri — vedeți mereu etapa comenzii.",
+      f4q:"Există garanție?", f4a:"Da, toate echipamentele au garanție. Condițiile se clarifică la comandă.",
+      foot:"Echipamente pentru recuperare · versiune demo",
+      in_stock:"În stoc", on_order:"La comandă", order:"Comandă",
+      tg_msg:"Bună ziua! Aș dori să comand:"}
+};
+
+let lang = "ru";
+
+function t(key){ return I18N[lang][key] || I18N.ru[key] || key; }
+
+function tgLink(product){
+  const text = product
+    ? `${t("tg_msg")} ${product[lang]} (${product.price})`
+    : t("tg_msg");
+  return `https://t.me/${TG}?text=${encodeURIComponent(text)}`;
+}
+
+function renderFilters(){
+  const el = document.getElementById("filters");
+  el.innerHTML = Object.keys(CATS).map(k =>
+    `<button class="chip ${k===currentFilter?"on":""}" data-cat="${k}">${CATS[k][lang]}</button>`
+  ).join("");
+  el.querySelectorAll(".chip").forEach(b =>
+    b.onclick = () => { currentFilter = b.dataset.cat; renderFilters(); renderGrid(); });
+}
+
+let currentFilter = "all";
+
+function renderGrid(){
+  const grid = document.getElementById("grid");
+  const items = PRODUCTS.filter(p => currentFilter==="all" || p.cat===currentFilter);
+  grid.innerHTML = items.map(p => `
+    <div class="card">
+      <div class="ph" style="background:linear-gradient(135deg,#e2f1ec,#f2f7f5)">
+        <span>${p.icon}</span>
+        <span class="st ${p.stock?"in":"order"}">${p.stock ? t("in_stock") : t("on_order")}</span>
+      </div>
+      <div class="body">
+        <div class="cat">${CATS[p.cat][lang]}</div>
+        <h4>${p[lang]}</h4>
+        <div class="row">
+          <span class="price">${p.price}</span>
+          <a class="btn-tg" href="${tgLink(p)}" target="_blank">${t("order")}</a>
+        </div>
+      </div>
+    </div>`).join("");
+}
+
+function applyI18n(){
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.getElementById("tgHead").href = tgLink();
+  document.getElementById("tgHero").href = "#catalog";
+  document.getElementById("tgAsk").href = tgLink();
+  document.getElementById("tgFoot").href = tgLink();
+  document.documentElement.lang = lang;
+}
+
+function setLang(l){
+  lang = l;
+  document.getElementById("btnRu").classList.toggle("on", l==="ru");
+  document.getElementById("btnRo").classList.toggle("on", l==="ro");
+  applyI18n(); renderFilters(); renderGrid();
+}
+
+document.getElementById("btnRu").onclick = () => setLang("ru");
+document.getElementById("btnRo").onclick = () => setLang("ro");
+
+applyI18n(); renderFilters(); renderGrid();
+</script>
+</body>
+</html>
